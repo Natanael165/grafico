@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos e Porcentagem - Visualização Completa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 20px 0 10px;
+            color: #3498db;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .conceitos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .conceito-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .conceito-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .conceito-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .exercicios {
+            margin-top: 40px;
+        }
+        
+        .exercicio {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pergunta {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+        
+        .resolucao {
+            background: #e8f4f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .passo {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        .visualizacao {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+        }
+        
+        .grafico-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 20px;
+        }
+        
+        .grafico {
+            width: 200px;
+            text-align: center;
+        }
+        
+        .barra {
+            height: 150px;
+            width: 40px;
+            background: #e0e0e0;
+            margin: 0 auto 10px;
+            position: relative;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .barra-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #3498db;
+            border-radius: 5px 5px 0 0;
+            transition: height 1s;
+        }
+        
+        .pizza {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+        }
+        
+        .legenda {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .item-legenda {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .cor-legenda {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            border-radius: 3px;
+        }
+        
+        .resultado-final {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .dica {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .conceitos {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .grafico-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gráficos e Porcentagem</h1>
+            <p>Conceitos fundamentais e exercícios resolvidos com visualização gráfica</p>
+        </div>
+        
+        <div class="content">
+            <h2>Conceitos de Gráficos</h2>
+            
+            <div class="conceitos">
+                <div class="conceito-card">
+                    <h3>O que são Gráficos?</h3>
+                    <p>Gráficos são representações visuais de dados que facilitam a compreensão de informações numéricas. Eles transformam números em imagens, tornando padrões e tendências mais evidentes.</p>
+                </div>
+                
+                <div class="conceito-card">
+                    <h3>Porcentagem</h3>
+                    <p>A porcentagem (%) representa uma parte de um todo dividido em 100 partes iguais. É calculada usando a fórmula: <strong>Porcentagem = (Parte ÷ Total) × 100</strong>.</p>
+                </div>
+                
+                <div class="conceito-card">
+                    <h3>Gráfico de Barras</h3>
+                    <p>Usa barras retangulares com alturas ou comprimentos proporcionais aos valores que representam. Ideal para comparar categorias diferentes.</p>
+                    <div class="grafico-container">
+                        <div class="grafico">
+                            <div class="barra">
+                                <div class="barra-fill" style="height: 70%"></div>
+                            </div>
+                            <p>Categoria A</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conceito-card">
+                    <h3>Gráfico de Pizza</h3>
+                    <p>Representa dados em um círculo dividido em setores, onde cada setor corresponde a uma porcentagem do todo. Ótimo para mostrar proporções.</p>
+                    <div class="grafico-container">
+                        <div class="grafico">
+                            <div class="pizza" style="background: conic-gradient(#3498db 0% 40%, #2ecc71 40% 70%, #e74c3c 70% 85%, #f39c12 85% 100%);"></div>
+                            <p>Distribuição</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dica">
+                <strong>Dica:</strong> Sempre verifique a escala do gráfico para não interpretar mal os dados. Um gráfico com escala inadequada pode distorcer a realidade.
+            </div>
+            
+            <h2>Exercícios de Gráficos com Porcentagem</h2>
+            
+            <div class="exercicios">
+                <!-- Exercício 1 -->
+                <div class="exercicio">
+                    <div class="pergunta">1. Em uma escola com 800 alunos, 35% praticam futebol. Quantos alunos praticam futebol?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar o total (800 alunos) e a porcentagem (35%)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 35% de 800: (35 ÷ 100) × 800</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,35 × 800 = 280 alunos</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 35%; background: #3498db;"></div>
+                                    </div>
+                                    <p>35% - Futebol</p>
+                                    <p>280 alunos</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 65%; background: #e74c3c;"></div>
+                                    </div>
+                                    <p>65% - Outros</p>
+                                    <p>520 alunos</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: 280 alunos praticam futebol</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 2 -->
+                <div class="exercicio">
+                    <div class="pergunta">2. Em uma pesquisa com 1200 pessoas, 45% preferem chocolate, 30% preferem baunilha e o restante prefere morango. Quantas pessoas preferem morango?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Calcular a porcentagem que prefere morango: 100% - 45% - 30% = 25%</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 25% de 1200: (25 ÷ 100) × 1200</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,25 × 1200 = 300 pessoas</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="pizza" style="background: conic-gradient(#3498db 0% 45%, #2ecc71 45% 75%, #e74c3c 75% 100%);"></div>
+                                    <div class="legenda">
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #3498db;"></div>
+                                            <span>45% Chocolate (540)</span>
+                                        </div>
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #2ecc71;"></div>
+                                            <span>30% Baunilha (360)</span>
+                                        </div>
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #e74c3c;"></div>
+                                            <span>25% Morango (300)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: 300 pessoas preferem morango</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 3 -->
+                <div class="exercicio">
+                    <div class="pergunta">3. Um produto que custava R$ 80,00 sofreu um aumento de 15%. Qual é o novo preço?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Calcular o valor do aumento: 15% de 80 = (15 ÷ 100) × 80 = 0,15 × 80 = R$ 12,00</div>
+                        <div class="passo"><strong>Passo 2:</strong> Somar ao preço original: 80 + 12 = R$ 92,00</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 100%; background: #3498db;"></div>
+                                    </div>
+                                    <p>Preço Original</p>
+                                    <p>R$ 80,00</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 15%; background: #e74c3c;"></div>
+                                    </div>
+                                    <p>Aumento (15%)</p>
+                                    <p>R$ 12,00</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 115%; background: #2ecc71;"></div>
+                                    </div>
+                                    <p>Novo Preço</p>
+                                    <p>R$ 92,00</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: O novo preço é R$ 92,00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 4 -->
+                <div class="exercicio">
+                    <div class="pergunta">4. Em um gráfico de pizza, 40% representa alunos do período da manhã. Se o gráfico representa 500 alunos, quantos estudam pela manhã?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar a porcentagem (40%) e o total (500 alunos)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 40% de 500: (40 ÷ 100) × 500</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,40 × 500 = 200 alunos</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="pizza" style="background: conic-gradient(#3498db 0% 40%, #e74c3c 40% 100%);"></div>
+                                    <div class="legenda">
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #3498db;"></div>
+                                            <span>40% Manhã (200)</span>
+                                        </div>
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #e74c3c;"></div>
+                                            <span>60% Outros (300)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: 200 alunos estudam pela manhã</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 5 -->
+                <div class="exercicio">
+                    <div class="pergunta">5. Um time de futebol venceu 60% dos 40 jogos que disputou. Quantos jogos esse time venceu?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar a porcentagem (60%) e o total (40 jogos)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 60% de 40: (60 ÷ 100) × 40</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,60 × 40 = 24 jogos</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 60%; background: #2ecc71;"></div>
+                                    </div>
+                                    <p>60% Vitórias</p>
+                                    <p>24 jogos</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 40%; background: #e74c3c;"></div>
+                                    </div>
+                                    <p>40% Outros</p>
+                                    <p>16 jogos</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: O time venceu 24 jogos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 6 -->
+                <div class="exercicio">
+                    <div class="pergunta">6. Em uma sala com 30 alunos, 18 são meninas. Qual a porcentagem de meninas na sala?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar a parte (18 meninas) e o total (30 alunos)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Aplicar a fórmula: (Parte ÷ Total) × 100</div>
+                        <div class="passo"><strong>Passo 3:</strong> (18 ÷ 30) × 100 = 0,6 × 100 = 60%</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="pizza" style="background: conic-gradient(#e83e8c 0% 60%, #3498db 60% 100%);"></div>
+                                    <div class="legenda">
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #e83e8c;"></div>
+                                            <span>60% Meninas (18)</span>
+                                        </div>
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #3498db;"></div>
+                                            <span>40% Meninos (12)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: 60% dos alunos são meninas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 7 -->
+                <div class="exercicio">
+                    <div class="pergunta">7. Um celular custava R$ 1.200,00 e sofreu um desconto de 20%. Qual o valor do desconto?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar o preço original (R$ 1.200,00) e a porcentagem de desconto (20%)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 20% de 1200: (20 ÷ 100) × 1200</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,20 × 1200 = R$ 240,00</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 100%; background: #3498db;"></div>
+                                    </div>
+                                    <p>Preço Original</p>
+                                    <p>R$ 1.200,00</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 20%; background: #e74c3c;"></div>
+                                    </div>
+                                    <p>Desconto (20%)</p>
+                                    <p>R$ 240,00</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: O desconto é de R$ 240,00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 8 -->
+                <div class="exercicio">
+                    <div class="pergunta">8. Em um gráfico de barras, a barra que representa os alunos do 6º ano tem altura correspondente a 25% do total. Se há 40 alunos no 6º ano, qual é o total de alunos representado no gráfico?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Sabemos que 25% do total = 40 alunos</div>
+                        <div class="passo"><strong>Passo 2:</strong> Se 25% = 40, então 1% = 40 ÷ 25 = 1,6 alunos</div>
+                        <div class="passo"><strong>Passo 3:</strong> O total (100%) = 1,6 × 100 = 160 alunos</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 25%; background: #3498db;"></div>
+                                    </div>
+                                    <p>6º Ano (25%)</p>
+                                    <p>40 alunos</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 100%; background: #2ecc71;"></div>
+                                    </div>
+                                    <p>Total (100%)</p>
+                                    <p>160 alunos</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: O gráfico representa 160 alunos no total</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 9 -->
+                <div class="exercicio">
+                    <div class="pergunta">9. Em uma pesquisa eleitoral com 2.000 pessoas, um candidato teve 35% das intenções de voto. Quantas pessoas disseram que votariam nesse candidato?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar o total (2.000 pessoas) e a porcentagem (35%)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 35% de 2000: (35 ÷ 100) × 2000</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,35 × 2000 = 700 pessoas</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="pizza" style="background: conic-gradient(#3498db 0% 35%, #e74c3c 35% 100%);"></div>
+                                    <div class="legenda">
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #3498db;"></div>
+                                            <span>35% Candidato (700)</span>
+                                        </div>
+                                        <div class="item-legenda">
+                                            <div class="cor-legenda" style="background: #e74c3c;"></div>
+                                            <span>65% Outros (1300)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: 700 pessoas votariam nesse candidato</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercício 10 -->
+                <div class="exercicio">
+                    <div class="pergunta">10. Um reservatório com capacidade para 5.000 litros está com 60% de água. Quantos litros de água há no reservatório?</div>
+                    <div class="resolucao">
+                        <div class="passo"><strong>Passo 1:</strong> Identificar a capacidade total (5.000 litros) e a porcentagem (60%)</div>
+                        <div class="passo"><strong>Passo 2:</strong> Calcular 60% de 5000: (60 ÷ 100) × 5000</div>
+                        <div class="passo"><strong>Passo 3:</strong> 0,60 × 5000 = 3.000 litros</div>
+                        
+                        <div class="visualizacao">
+                            <h4>Visualização Gráfica:</h4>
+                            <div class="grafico-container">
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 60%; background: #3498db;"></div>
+                                    </div>
+                                    <p>60% Cheio</p>
+                                    <p>3.000 litros</p>
+                                </div>
+                                <div class="grafico">
+                                    <div class="barra">
+                                        <div class="barra-fill" style="height: 40%; background: #e74c3c;"></div>
+                                    </div>
+                                    <p>40% Vazio</p>
+                                    <p>2.000 litros</p>
+                                </div>
+                            </div>
+                            <div class="resultado-final">Resposta: Há 3.000 litros de água no reservatório</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Gráficos e Porcentagem - Material Didático com Visualização Gráfica</p>
+        </div>
+    </div>
+</body>
+</html>
